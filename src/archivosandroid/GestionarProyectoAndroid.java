@@ -333,4 +333,106 @@ public class GestionarProyectoAndroid {
         }
         return salida;
     }
+
+    public double aumentarNotaProyecto(String idProyecto, double incremento) {
+        double resultado = 0;
+        NodeList proyectos = doc.getElementsByTagName("proyecto");
+        for (int i = 0; i < proyectos.getLength(); i++) {
+            Element p = (Element) proyectos.item(i);
+            if (idProyecto.equals(p.getAttribute("id"))) {
+                String notaStr = p.getAttribute("nota");
+                boolean tieneNota = false;
+                double notaActual = 0.00;
+
+                if (!notaStr.isEmpty()) {
+                    notaActual = Double.parseDouble(notaStr);
+                    tieneNota = true;
+
+                }
+                double nuevaNota = notaActual + incremento;
+                if (nuevaNota > 10.0) {
+                    nuevaNota = 10.0;
+                }
+                //Guardamos
+                p.setAttribute("nota", Double.toString(nuevaNota));
+                resultado = nuevaNota;
+            }
+        }
+        return resultado;
+    }
+
+    public boolean anadirProyecto(String id, boolean entregado, String lenguaje,
+            String nota, String nombreAlumno, String emailAlumno, String grupoAlumno,
+            String titulo, String descripcion, String fechaEntrega,
+            List<String> componentes, List<String> archivos) {
+        Element raiz = doc.getDocumentElement();
+
+        Element proyecto = doc.createElement("proyecto");
+        proyecto.setAttribute("id", id);
+
+        if (entregado) {
+            proyecto.setAttribute("entregado", "true");
+        } else {
+            proyecto.setAttribute("entregado", "false");
+        }
+
+        proyecto.setAttribute("lenguaje", lenguaje);
+        proyecto.setAttribute("nota", nota);
+
+        Element alumno = doc.createElement("alumno");
+
+        Element nombre = doc.createElement("nombre");
+        nombre.setTextContent(nombreAlumno);
+
+        Element email = doc.createElement("email");
+        email.setTextContent(emailAlumno);
+
+        Element grupo = doc.createElement("grupo");
+        grupo.setTextContent(grupoAlumno);
+
+        alumno.appendChild(nombre);
+        alumno.appendChild(email);
+        alumno.appendChild(grupo);
+
+        proyecto.appendChild(alumno);
+
+        Element tituloProyecto = doc.createElement("titulo");
+        tituloProyecto.setTextContent(titulo);
+        proyecto.appendChild(tituloProyecto);
+
+        Element descProyecto = doc.createElement("descripcion");
+        descProyecto.setTextContent(descripcion);
+        proyecto.appendChild(descProyecto);
+
+        Element fechaProyecto = doc.createElement("fechaEntrega");
+        fechaProyecto.setTextContent(fechaEntrega);
+        proyecto.appendChild(fechaProyecto);
+
+        //para hacerlo mas simple no ponemos el atributo "tipo"
+        //Para añadirlo seria mas facil un HashMap
+        Element componentesElemento = doc.createElement("componentes");
+        for (int i = 0; i < componentes.size(); i++) {
+            Element comp = doc.createElement("componente");
+            String texto = componentes.get(i);
+            comp.setTextContent(texto);
+            componentesElemento.appendChild(comp);
+        }
+        proyecto.appendChild(componentesElemento);
+
+        Element archivosElemento = doc.createElement("meta:archivos");
+        for (int i = 0; i < archivos.size(); i++) {
+            Element arc = doc.createElement("archivos");
+            String texto = archivos.get(i);
+            arc.setTextContent(texto);
+            archivosElemento.appendChild(arc);
+        }
+        proyecto.appendChild(archivosElemento);
+
+        raiz.appendChild(proyecto);
+        return true;
+    }
+    
+    public void anadirArchivo(){
+        
+    }
 }
