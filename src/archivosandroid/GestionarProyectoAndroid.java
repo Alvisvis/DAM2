@@ -431,8 +431,23 @@ public class GestionarProyectoAndroid {
         raiz.appendChild(proyecto);
         return true;
     }
-    
-    public void anadirArchivo(){
-        
+
+    public boolean anadirArchivoAlProyecto(String idProyecto, String rutaArchivo) {
+        boolean res = false;
+        NodeList proyectos = doc.getElementsByTagName("proyecto");
+        for (int i = 0; i < proyectos.getLength(); i++) {
+            Element p = (Element) proyectos.item(i);
+            if (idProyecto.equals(p.getAttribute("id"))) {
+                //buscamos meta:archivos
+                NodeList listaMeta = p.getElementsByTagName("meta:archivos");
+                Element archivosElement = (Element) listaMeta.item(0);
+                
+                Element nuevoArchivo = doc.createElement("archivo");
+                nuevoArchivo.setTextContent(rutaArchivo);
+                archivosElement.appendChild(nuevoArchivo);
+                res = true;
+            }
+        }
+        return res;
     }
 }
