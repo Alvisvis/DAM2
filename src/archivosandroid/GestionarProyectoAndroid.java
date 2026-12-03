@@ -495,6 +495,7 @@ public class GestionarProyectoAndroid {
                 //Escribimos la fila en el fichero csv
                 fw.write(linea);
             }
+            fw.close();
 
             res = true;
 
@@ -528,7 +529,6 @@ public class GestionarProyectoAndroid {
             res = true;
         } catch (TransformerException e) {
             System.out.println(e.getMessage());
-            e.printStackTrace();
         }
         return res;
     }
