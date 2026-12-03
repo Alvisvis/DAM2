@@ -5,6 +5,7 @@
 package archivosandroid;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.AbstractList;
@@ -13,6 +14,12 @@ import java.util.List;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -441,13 +448,89 @@ public class GestionarProyectoAndroid {
                 //buscamos meta:archivos
                 NodeList listaMeta = p.getElementsByTagName("meta:archivos");
                 Element archivosElement = (Element) listaMeta.item(0);
-                
+                //o puedes hacer
+                //Element archivosElement = (Element) p.getElementsByTagName("meta:archivos").item(0);
+
                 Element nuevoArchivo = doc.createElement("archivo");
                 nuevoArchivo.setTextContent(rutaArchivo);
                 archivosElement.appendChild(nuevoArchivo);
+
                 res = true;
             }
         }
         return res;
     }
+
+    public boolean generarCSV(File destino) {
+        boolean res = false;
+
+        try {
+            FileWriter fw = new FileWriter(destino, false);//false para que sobreescribe, true para que escriba al final
+
+            //Escribimos la primera linea de cabecera (las columnas)
+            fw.write("id, titulo, alumno, entregado, nota, fechaEntrega, lenguaje\n");
+
+            //Obtener todos los proyectos
+            NodeList proyectos = doc.getElementsByTagName("proyecto");
+            //Ahora recorremos cada proyecto y extraemos lo que necesitamos
+            for (int i = 0; i < proyectos.getLength(); i++) {
+                Element p = (Element) proyectos.item(i);
+
+                //Extreamos los atributos
+                String id = p.getAttribute("id");
+                String entregado = p.getAttribute("entregado");
+                String nota = p.getAttribute("nota");
+                String lenguaje = p.getAttribute("lenguaje");
+
+                //Extraemos los elementos hijos
+                String titulo = p.getElementsByTagName("titulo").item(0).getTextContent().trim();
+                String fechaentrega = p.getElementsByTagName("fechaentrega").item(0).getTextContent().trim();
+
+                //Extraermos el nombre del alumno para la columna alumno
+                String alumno = p.getElementsByTagName("nombre").item(0).getTextContent().trim();
+
+                //Empezamos a crear la fila del csv, separando comas y con un salto de linea
+                String linea = id + "," + titulo + "," + alumno + "," + entregado + "," + nota + "," + fechaentrega + "," + lenguaje + "\n";
+
+                //Escribimos la fila en el fichero csv
+                fw.write(linea);
+            }
+
+            res = true;
+
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        return res;
+    }
+
+    public boolean guardarDocumento(File destino) {
+        boolean res = false;
+        try {
+            TransformerFactory tf = TransformerFactory.newInstance();
+            Transformer transformer = tf.newTransformer();
+
+            //OutputKeys.METHOD Para el metodo del File
+            transformer.setOutputProperty(OutputKeys.METHOD, "xml");
+            //OutputKeys.ENCODING Para el tipo de codigo
+            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+            //OutputKeys.INDENT Para salto de linea
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
+            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
+
+            DOMSource source = new DOMSource(this.doc);
+            StreamResult sr = new StreamResult(destino);
+
+            // Realizamos la transformación y se genera el xml
+            transformer.transform(source, sr);
+
+            res = true;
+        } catch (TransformerException e) {
+            System.out.println(e.getMessage());
+            e.printStackTrace();
+        }
+        return res;
+    }
+
 }
