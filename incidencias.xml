@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogoIncidencias departamento="Soporte TI" fechaActualizacion="2026-11-15" xmlns:meta="http://soporte.ejemplo.org/meta">
+  <incidencia id="INC001" resuelta="true" tipo="Hardware" severidad="8.5">
+    <reportante>
+      <nombre>Laura Méndez</nombre>
+      <email>lmendez@empresa.es</email>
+      <departamento>Redes</departamento>
+    </reportante>
+    <titulo>Caída intermitente del switch de planta 1</titulo>
+    <descripcion>Se pierden paquetes cada 15 minutos en los puestos del ala norte.</descripcion>
+    <fechaReporte>2026-09-15</fechaReporte>
+    <componentesAfectados>
+      <componente criticidad="alta">Switch Core</componente>
+      <componente criticidad="media">Cableado vertical</componente>
+    </componentesAfectados>
+    <meta:etiquetas>
+      <meta:etiqueta>red</meta:etiqueta>
+      <meta:etiqueta>urgente</meta:etiqueta>
+    </meta:etiquetas>
+  </incidencia>
+
+  <incidencia id="INC002" resuelta="true" tipo="Software" severidad="9.2">
+    <reportante>
+      <nombre>Carlos Navarro</nombre>
+      <email>cnavarro@empresa.es</email>
+      <departamento>Desarrollo</departamento>
+    </reportante>
+    <titulo>Error 500 en el portal de clientes</titulo>
+    <descripcion>El servicio devuelve error interno tras el último despliegue de seguridad.</descripcion>
+    <fechaReporte>2026-10-12</fechaReporte>
+    <componentesAfectados>
+      <componente criticidad="alta">Servidor Web</componente>
+      <componente criticidad="alta">Base de datos</componente>
+    </componentesAfectados>
+    <meta:etiquetas>
+      <meta:etiqueta>produccion</meta:etiqueta>
+      <meta:etiqueta>mysql</meta:etiqueta>
+    </meta:etiquetas>
+  </incidencia>
+
+  <incidencia id="INC003" resuelta="false" tipo="Hardware" severidad="">
+    <reportante>
+      <nombre>Elena Ruiz</nombre>
+      <email>eruiz@empresa.es</email>
+      <departamento>Administración</departamento>
+    </reportante>
+    <titulo>Atasco continuo en impresora multifunción</titulo>
+    <descripcion>El rodillo de arrastre bloquea las hojas al imprimir a doble cara.</descripcion>
+    <fechaReporte>2026-10-20</fechaReporte>
+    <componentesAfectados>
+      <componente criticidad="baja">Impresora Planta 2</componente>
+    </componentesAfectados>
+    <meta:etiquetas>
+      <meta:etiqueta>perifericos</meta:etiqueta>
+    </meta:etiquetas>
+  </incidencia>
+
+  <incidencia id="INC004" resuelta="true" tipo="Software" severidad="6.4">
+    <reportante>
+      <nombre>Javier Torres</nombre>
+      <email>jtorres@empresa.es</email>
+      <departamento>Sistemas</departamento>
+    </reportante>
+    <titulo>Caducidad del certificado TLS en pruebas</titulo>
+    <descripcion>El navegador bloquea el acceso HTTPS al entorno de validación previa.</descripcion>
+    <fechaReporte>2026-11-03</fechaReporte>
+    <componentesAfectados>
+      <componente criticidad="media">Servidor Web (entorno staging)</componente>
+      <componente criticidad="baja">Certificado SSL</componente>
+    </componentesAfectados>
+    <meta:etiquetas>
+      <meta:etiqueta>seguridad</meta:etiqueta>
+      <meta:etiqueta>tls</meta:etiqueta>
+    </meta:etiquetas>
+  </incidencia>
+
+  <incidencia id="INC005" resuelta="false" tipo="Hardware" severidad="7.9">
+    <reportante>
+      <nombre>Marta Delgado</nombre>
+      <email>mdelgado@empresa.es</email>
+      <departamento>Infraestructura</departamento>
+    </reportante>
+    <titulo>Degradación de disco en cabina de copias</titulo>
+    <descripcion>La bahía 2 muestra sectores reasignados y alerta SMART amarilla.</descripcion>
+    <fechaReporte>2026-09-28</fechaReporte>
+    <componentesAfectados>
+      <componente criticidad="alta">Disco NAS</componente>
+      <componente criticidad="media">Fuente de alimentación</componente>
+    </componentesAfectados>
+    <meta:etiquetas>
+      <meta:etiqueta>almacenamiento</meta:etiqueta>
+      <meta:etiqueta>backup</meta:etiqueta>
+    </meta:etiquetas>
+  </incidencia>
+</catalogoIncidencias>
